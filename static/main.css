@@ -1,0 +1,16 @@
+body{
+    background-color: #d8c5c5,
+
+}
+
+.navbar-brand{
+    margin-right: 30px;
+}
+.nav-link, .navbar-brand{
+    color: #e6e6ee;
+}
+.navbar{
+    background-color: #7a719e;
+    
+    /* margin-left: 10px; */
+}

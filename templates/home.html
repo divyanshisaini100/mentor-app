@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Left 8 Columns: Blog Posts -->
+ <!-- <div class="d-flex divide-x" > -->
+  <div>
+    {% for post in posts %}
+        <div class="col-md-8">
+          <article class="mb-4">
+            <h2>{{ post.title }}</h2>
+            <p class="text-muted small mb-2">Posted by {{ post.author }} on {{ post.date }}</p>
+            <p>{{ post.content }}</p>
+          </article>
+        </div>  
+    {% endfor %}  
+  </div>  
+
+    <div class="col-md-4 border w-fit p-3">
+      <div class="content-section">
+        <h3>Our Sidebar</h3>
+        <p class="text-muted small">You can put any information here you'd like.</p>
+        <ul class="small">
+          <li>Latest Posts</li>
+          <li>Announcements</li>
+          <li>Calendars</li>
+          <li>etc</li>
+        </ul>
+      </div>
+    </div> 
+ <!-- </div>     -->
+     
+{% endblock content %}     
+  
