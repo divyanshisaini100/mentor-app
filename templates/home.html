@@ -1,33 +1,37 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<!-- Left 8 Columns: Blog Posts -->
- <!-- <div class="d-flex divide-x" > -->
-  <div>
-    {% for post in posts %}
-        <div class="col-md-8">
-          <article class="mb-4">
-            <h2>{{ post.title }}</h2>
-            <p class="text-muted small mb-2">Posted by {{ post.author }} on {{ post.date }}</p>
-            <p>{{ post.content }}</p>
-          </article>
-        </div>  
-    {% endfor %}  
-  </div>  
+<div class="d-flex justify-content-around g-4">
 
-    <div class="col-md-4 border w-fit p-3">
-      <div class="content-section">
-        <h3>Our Sidebar</h3>
-        <p class="text-muted small">You can put any information here you'd like.</p>
-        <ul class="small">
-          <li>Latest Posts</li>
-          <li>Announcements</li>
-          <li>Calendars</li>
-          <li>etc</li>
-        </ul>
-      </div>
-    </div> 
- <!-- </div>     -->
-     
-{% endblock content %}     
-  
+    <!-- Blog Posts Column (Centered/Main) -->
+    <div class="col-12 col-md-7 col-lg-8">
+        {% for post in posts %}
+            <div class="mb-3">
+              <article class="border rounded bg-white p-3 w-100">
+                <p class="border-bottom small mb-2 pb-1">
+                  <a class="text-body-secondary text-decoration-none" href="#">{{ post.author }}</a>
+                  <span class="text-secondary small ms-2">{{ post.date }}</span>
+                </p>
+                <h2 class="fs-4 fw-semibold mb-1">{{ post.title }}</h2>            
+                <p class="small mb-0">{{ post.content }}</p>
+              </article>
+            </div>  
+        {% endfor %}  
+    </div>
+
+    <!-- Sidebar Column -->
+    <div class="w-100">
+        <div class="border rounded bg-white p-3">
+            <h3 class="fs-5 fw-semibold">Our Sidebar</h3>
+            <p class="text-body-secondary small">You can put any information here you'd like.</p>
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item px-2 py-2">Latest Posts</li>
+              <li class="list-group-item px-2 py-2">Announcements</li>
+              <li class="list-group-item px-2 py-2">Calendars</li>
+              <li class="list-group-item px-2 py-2">etc</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}
