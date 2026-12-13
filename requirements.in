@@ -5,3 +5,4 @@ flask-wtf
 email_validator
 datetime
 tzdata
+flask-bcrypt
