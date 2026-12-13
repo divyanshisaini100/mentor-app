@@ -8,6 +8,8 @@ blinker==1.9.0
     # via flask
 click==8.5.1
     # via flask
+datetime==6.0
+    # via -r requirements.in
 dnspython==2.9.2
     # via email-validator
 email-validator==2.4.0
@@ -37,11 +39,17 @@ markupsafe==3.0.4
     #   jinja2
     #   werkzeug
     #   wtforms
+pytz==2026.6
+    # via datetime
 sqlalchemy==2.1.9
     # via flask-sqlalchemy
 typing-extensions==4.16.0
     # via sqlalchemy
+tzdata==2026.6
+    # via -r requirements.in
 werkzeug==3.1.9
     # via flask
 wtforms==3.3.2
     # via flask-wtf
+zope-interface==8.7
+    # via datetime

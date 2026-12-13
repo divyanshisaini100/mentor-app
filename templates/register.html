@@ -11,9 +11,9 @@
                 {% if form.username.errors %}
                     {{ form.username(class="form-control form-control-lg is-invalid") }}
                     {% for error in form.username.errors %}
-                        <div class="invalid-feedback">
+                        <span class="invalid-feedback">
                             {{ error }}
-                        </div>
+                        </span>
                     {% endfor %}                    
                 {% else %}
                     {{ form.username(class="form-control form-control-lg") }}
@@ -26,9 +26,9 @@
                 {% if form.email.errors %}
                     {{ form.email(class="form-control form-control-lg is-invalid") }}
                     {% for error in form.email.errors %}
-                        <div class="invalid-feedback">
+                        <span class="invalid-feedback">
                             {{ error }}
-                        </div>
+                        </span>
                     {% endfor %}                    
                 {% else %}
                     {{ form.email(class="form-control form-control-lg") }}
@@ -41,9 +41,9 @@
                 {% if form.password.errors %}
                     {{ form.password(class="form-control form-control-lg is-invalid") }}
                     {% for error in form.password.errors %}
-                        <div class="invalid-feedback">
+                        <span class="invalid-feedback">
                             {{ error }}
-                        </div>
+                        </span>
                     {% endfor %}                    
                 {% else %}
                     {{ form.password(class="form-control form-control-lg") }}
@@ -56,9 +56,9 @@
                 {% if form.confirm_password.errors %}
                     {{ form.confirm_password(class="form-control form-control-lg is-invalid") }}
                     {% for error in form.confirm_password.errors %}
-                        <div class="invalid-feedback">
+                        <span class="invalid-feedback">
                             {{ error }}
-                        </div>
+                        </span>
                     {% endfor %}                    
                 {% else %}
                     {{ form.confirm_password(class="form-control form-control-lg") }}
