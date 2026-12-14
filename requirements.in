@@ -6,3 +6,4 @@ email_validator
 datetime
 tzdata
 flask-bcrypt
+flask-login

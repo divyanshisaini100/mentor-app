@@ -2,10 +2,13 @@ from flask import render_template, url_for, flash, redirect
 #methods is not something you import from flask but simply write it in methods=['GET', 'POST']
 from app.forms import LoginForm, RegistrationForm
 import email_validator
-from app import app, db, bcrypt
+from app import app, db, bcrypt, login_manager
 from app.models import User, Post
+from flask_login import login_user, current_user #UNDERSTAND
 
 
+
+ 
 posts = [
     {
         'author': 'Divyanshi Saini',
@@ -33,25 +36,35 @@ posts = [
 #         print(e)
 #     return conn    
 
+login_manager.login_view = 'login' #tells login_manager where to direct the UNauthenticated users
 
 @app.route('/')
 @app.route('/home')
 def home():
     return render_template('home.html' , posts=posts)
 
-@app.route('/login')
+@app.route('/login', methods=['POST', 'GET'])
 def login():
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
     form = LoginForm()
     if form.validate_on_submit():
-        flash(f'You have been successfully logged in!', 'success')
-        return redirect(url_for('home'))
+        user = User.query.filter_by(email=form.email.data).first()
+        if user and bcrypt.check_password_hash(user.password, form.password.data):
+            login_user(user, remember=form.remember.data)
+            # understand login_user 
+            return redirect(url_for('home'))
+        else:
+            flash(f'Login Unsuccessful. Please check email and password', 'danger')
     return render_template('login.html' , title='login', form=form)
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('home'))
     form = RegistrationForm()
     if form.validate_on_submit():
-        hashed_pw = bcrypt.generate_password_hash(form.username.data).decode('utf-8') #decode -> to get it in 'string' form
+        hashed_pw = bcrypt.generate_password_hash(form.password.data).decode('utf-8') #decode -> to get it in 'string' form
         user = User(username=form.username.data, email=form.email.data, password=hashed_pw)
         db.session.add(user)
         db.session.commit()

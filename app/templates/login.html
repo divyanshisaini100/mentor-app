@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
 <div class = "content-section">
-    <form method="POST" action="{{url_for('register')}}" novalidate> <!--novalidate avoids the defualt html validation which also stops our flask-wtf validation from display-->
+    <form method="POST" action="{{url_for('login')}}" novalidate> <!--novalidate avoids the defualt html validation which also stops our flask-wtf validation from display-->
         {{ form.hidden_tag() }}
         <fieldset class="mb-3">
             <legend class="border-bottom mb-4">LOG IN</legend>
